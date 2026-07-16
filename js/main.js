@@ -144,9 +144,17 @@
     const tz = profile.availability.timezone ? ` · ${profile.availability.timezone}` : "";
     $("#hero-meta").textContent = `${profile.location} · ${profile.availability.arrangements}${tz}`;
     const cvBtn = $("#hero-cv");
-    if (cvBtn) cvBtn.href = profile.resumePdf;
+    if (cvBtn) {
+      cvBtn.href = profile.resumePdf;
+      cvBtn.target = "_blank";
+      cvBtn.rel = "noopener noreferrer";
+    }
     const heroLinkedin = $("#hero-linkedin");
-    if (heroLinkedin && profile.contact?.linkedin) heroLinkedin.href = profile.contact.linkedin;
+    if (heroLinkedin && profile.contact?.linkedin) {
+      heroLinkedin.href = profile.contact.linkedin;
+      heroLinkedin.target = "_blank";
+      heroLinkedin.rel = "noopener noreferrer";
+    }
     const expLead = $("#experience-lead");
     if (expLead && profile.experienceLead) {
       expLead.textContent = profile.experienceLead;
@@ -161,7 +169,27 @@
       };
       photoImg.onload = () => {
         photoWrap.hidden = false;
+        applyOpenToWork(profile, photoWrap);
       };
+    }
+    applyOpenToWork(profile, photoWrap);
+  }
+
+  function applyOpenToWork(profile, photoWrap) {
+    const otw = profile.openToWork;
+    const enabled = otw?.enabled === true;
+    const label = otw?.label || "Open to work";
+    const badge = $("#open-to-work-badge");
+    const badgeText = $("#open-to-work-badge-text");
+    const photoVisible = photoWrap && !photoWrap.hidden;
+
+    if (badge) {
+      badge.hidden = !enabled || !photoVisible;
+      if (badgeText) badgeText.textContent = label;
+      if (enabled && otw?.detail) badge.title = otw.detail;
+    }
+    if (photoWrap) {
+      photoWrap.classList.toggle("is-open-to-work", enabled && photoVisible);
     }
   }
 
@@ -235,14 +263,36 @@
     if (email) {
       email.href = `mailto:${profile.contact.email}`;
       email.textContent = profile.contact.email;
+      email.removeAttribute("target");
+      email.removeAttribute("rel");
+    }
+    const emailBtn = $("#contact-email-btn");
+    if (emailBtn) {
+      emailBtn.href = `mailto:${profile.contact.email}`;
+      emailBtn.removeAttribute("target");
+      emailBtn.removeAttribute("rel");
     }
     if (linkedin) {
       linkedin.href = profile.contact.linkedin;
       linkedin.textContent = profile.contact.linkedin.replace(/^https?:\/\//, "");
+      linkedin.target = "_blank";
+      linkedin.rel = "noopener noreferrer";
     }
-    if (linkedinBtn) linkedinBtn.href = profile.contact.linkedin;
-    if (github) github.href = profile.contact.github;
-    if (cv) cv.href = profile.resumePdf;
+    if (linkedinBtn) {
+      linkedinBtn.href = profile.contact.linkedin;
+      linkedinBtn.target = "_blank";
+      linkedinBtn.rel = "noopener noreferrer";
+    }
+    if (github) {
+      github.href = profile.contact.github;
+      github.target = "_blank";
+      github.rel = "noopener noreferrer";
+    }
+    if (cv) {
+      cv.href = profile.resumePdf;
+      cv.target = "_blank";
+      cv.rel = "noopener noreferrer";
+    }
     const avail = $("#availability-text");
     if (avail) {
       const tz = profile.availability.timezone ? ` ${profile.availability.timezone}.` : "";

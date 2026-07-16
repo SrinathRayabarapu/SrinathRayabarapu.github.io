@@ -4,7 +4,7 @@
     "title": "Multi-tenant SLA orchestration on Kubernetes",
     "company": "Jio Platforms",
     "domain": "Telecom · Enterprise ITSM · SaaS",
-    "period": "2023 – Present",
+    "period": "Aug 2023 – May 2026",
     "summary": "Reference architecture and delivery for a multi-tenant SLA engine on EKS—near real-time contractual breach signalling with ARB governance that kept dependent squads aligned.",
     "problem": "Enterprise ITSM spanning 50+ business units and 10,000+ monthly tickets needed contractual SLA compliance that was more than dashboard theatre—tenancy seams and integration contracts were where risk lived.",
     "constraints": [
@@ -17,12 +17,13 @@
       "Blueprinted multi-tenant SaaS SLA orchestration on Kubernetes (EKS) with Spring Boot and MongoDB",
       "Explicit integration contracts and dynamic metric customization for near real-time breach signalling",
       "Stood up Architectural Review Board rhythm and RFC discipline for timeouts, idempotency, and schema evolution",
-      "Paired platform guardrails with DevEx: tighter CI/CD and ELK-backed distributed tracing"
+      "Paired platform guardrails with DevEx: tighter CI/CD, ELK-backed distributed tracing, and agentic AI workflow adoption (Cursor, Copilot)"
     ],
     "outcomes": [
       "Near real-time contractual compliance signalling for integration partners",
       "~28% fewer production defects correlated with shared-pattern adoption",
       "MTTR reduced from ~120 to ~75 minutes (~38%)",
+      "~30% faster feature delivery velocity from governed agentic AI tooling adoption",
       "Team of eight engineers + two Tech Leads coached under sustained C-level liaison"
     ],
     "stack": ["Java", "Spring Boot", "Kubernetes EKS", "MongoDB", "ELK", "CI/CD"]
@@ -32,7 +33,7 @@
     "title": "High-throughput reactive invoice platform",
     "company": "Jio Platforms",
     "domain": "Retail supply chain · Event-driven",
-    "period": "2022 – 2023",
+    "period": "Aug 2022 – Aug 2023",
     "summary": "Architected reactive invoice generation sustaining 2.5M+ transactions/day and ~50K req/s peaks, with Kafka-backed POS sync and material PostgreSQL latency wins.",
     "problem": "Invoice generation and POS reporting needed to absorb programme-scale peaks without losing auditability or burning compute on datastore bottlenecks.",
     "constraints": [
