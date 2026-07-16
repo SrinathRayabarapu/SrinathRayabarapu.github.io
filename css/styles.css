@@ -307,9 +307,9 @@ a:hover {
 
 .hero {
   position: relative;
-  min-height: min(92vh, 820px);
+  min-height: auto;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
@@ -337,25 +337,60 @@ a:hover {
   position: relative;
   max-width: var(--max);
   margin: 0 auto;
-  padding: clamp(4rem, 12vh, 7rem) var(--space) clamp(3rem, 8vh, 5rem);
+  padding: clamp(1.35rem, 4vh, 2.35rem) var(--space) clamp(2rem, 5vh, 3.5rem);
   width: 100%;
-  display: grid;
-  gap: 1.75rem;
-  align-items: center;
 }
 
-@media (min-width: 860px) {
-  .hero-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 3rem;
-  }
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
 
-  .hero-copy {
-    order: 1;
+/* Mobile / tablet: photo above kicker */
+@media (max-width: 859px) {
+  .hero-headline {
+    display: contents;
   }
 
   .hero-photo {
+    order: 1;
+    margin-bottom: 1rem;
+  }
+
+  .hero-kicker {
     order: 2;
+  }
+
+  .hero-headline h1,
+  #hero-name {
+    order: 3;
+  }
+
+  .hero-role {
+    order: 4;
+  }
+
+  .hero-tagline {
+    order: 5;
+  }
+
+  .hero-actions {
+    order: 6;
+  }
+
+  .hero-meta {
+    order: 7;
+  }
+}
+
+/* Desktop: photo top-aligned with h1 */
+@media (min-width: 860px) {
+  .hero-headline {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3rem;
+    align-items: start;
   }
 }
 
@@ -366,6 +401,7 @@ a:hover {
 @media (min-width: 860px) {
   .hero-photo {
     justify-self: end;
+    align-self: start;
   }
 }
 
@@ -429,6 +465,7 @@ a:hover {
 
 .hero-inner.is-visible .hero-photo,
 .hero-inner.is-visible .hero-kicker,
+.hero-inner.is-visible .hero-headline h1,
 .hero-inner.is-visible h1,
 .hero-inner.is-visible .hero-role,
 .hero-inner.is-visible .hero-tagline,

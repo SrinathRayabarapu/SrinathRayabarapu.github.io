@@ -12,7 +12,7 @@
   const THEME_KEY = "sr-portfolio-theme";
 
   function applyTheme(theme) {
-    const next = THEMES.includes(theme) ? theme : "ink-copper";
+    const next = THEMES.includes(theme) ? theme : "midnight-navy";
     document.documentElement.setAttribute("data-theme", next);
     try {
       localStorage.setItem(THEME_KEY, next);
@@ -26,11 +26,11 @@
   function initThemeSwitcher() {
     const select = $("#theme-select");
     if (!select) return;
-    let current = "ink-copper";
+    let current = "midnight-navy";
     try {
-      current = localStorage.getItem(THEME_KEY) || "ink-copper";
+      current = localStorage.getItem(THEME_KEY) || "midnight-navy";
     } catch {
-      current = document.documentElement.getAttribute("data-theme") || "ink-copper";
+      current = document.documentElement.getAttribute("data-theme") || "midnight-navy";
     }
     applyTheme(current);
     select.addEventListener("change", () => applyTheme(select.value));
@@ -139,10 +139,14 @@
     $("#hero-name").textContent = profile.name;
     $("#hero-role").textContent = profile.title;
     $("#hero-tagline").textContent = profile.tagline;
+    const kicker = $("#hero-kicker");
+    if (kicker && profile.kicker) kicker.textContent = profile.kicker;
     const tz = profile.availability.timezone ? ` · ${profile.availability.timezone}` : "";
     $("#hero-meta").textContent = `${profile.location} · ${profile.availability.arrangements}${tz}`;
     const cvBtn = $("#hero-cv");
     if (cvBtn) cvBtn.href = profile.resumePdf;
+    const heroLinkedin = $("#hero-linkedin");
+    if (heroLinkedin && profile.contact?.linkedin) heroLinkedin.href = profile.contact.linkedin;
     const expLead = $("#experience-lead");
     if (expLead && profile.experienceLead) {
       expLead.textContent = profile.experienceLead;
@@ -225,13 +229,18 @@
   function renderContact(profile) {
     const email = $("#contact-email");
     const linkedin = $("#contact-linkedin");
+    const linkedinBtn = $("#contact-linkedin-btn");
     const github = $("#contact-github");
     const cv = $("#cv-download");
     if (email) {
       email.href = `mailto:${profile.contact.email}`;
       email.textContent = profile.contact.email;
     }
-    if (linkedin) linkedin.href = profile.contact.linkedin;
+    if (linkedin) {
+      linkedin.href = profile.contact.linkedin;
+      linkedin.textContent = profile.contact.linkedin.replace(/^https?:\/\//, "");
+    }
+    if (linkedinBtn) linkedinBtn.href = profile.contact.linkedin;
     if (github) github.href = profile.contact.github;
     if (cv) cv.href = profile.resumePdf;
     const avail = $("#availability-text");
