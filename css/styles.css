@@ -102,6 +102,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 5.75rem;
 }
 
 body {
@@ -883,6 +884,39 @@ a:hover {
   background: var(--ink-soft);
 }
 
+.availability-modes {
+  margin: 0 0 1.35rem;
+}
+
+.availability-modes li {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--copper) 40%, var(--line));
+}
+
+.booking-note {
+  margin: 0 0 1.15rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  max-width: 42rem;
+}
+
+.calendar-embed {
+  margin: 0 0 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--ink-soft);
+}
+
+.calendar-embed iframe {
+  display: block;
+  width: 100%;
+  min-height: 620px;
+  border: 0;
+  background: #fff;
+}
+
 .repo-grid {
   display: grid;
   gap: 1rem;
@@ -986,10 +1020,14 @@ a:hover {
 }
 
 .footer-thanks {
-  margin: 0 0 0.85rem;
+  margin: 0 0 1rem;
   color: var(--text);
-  font-size: 0.98rem;
-  line-height: 1.5;
+  font-size: 1.25rem;
+  line-height: 1.45;
+  font-weight: 500;
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .site-footer a {

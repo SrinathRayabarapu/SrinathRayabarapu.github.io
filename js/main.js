@@ -203,7 +203,11 @@
     const kicker = $("#hero-kicker");
     if (kicker && profile.kicker) kicker.textContent = profile.kicker;
     const tz = profile.availability.timezone ? ` · ${profile.availability.timezone}` : "";
-    $("#hero-meta").textContent = `${profile.location} · ${profile.availability.arrangements}${tz}`;
+    const metaRaw = `${profile.location} · ${profile.availability.arrangements}${tz}`;
+    $("#hero-meta").textContent = metaRaw
+      .split(" · ")
+      .map((part) => (part ? part.charAt(0).toUpperCase() + part.slice(1) : part))
+      .join(" · ");
     const cvBtn = $("#hero-cv");
     if (cvBtn) {
       cvBtn.href = profile.resumePdf;
@@ -232,6 +236,80 @@
     applyOpenToWork(profile, photoWrap);
   }
 
+  function calendarBookingHref(profile) {
+    const booking = profile.calendarBooking;
+    if (!booking?.enabled) return null;
+    const url = (booking.url || "").trim();
+    if (url && !/^REPLACE/i.test(url)) return url;
+    const email = profile.contact?.email;
+    if (!email) return null;
+    const subject = encodeURIComponent("Book a conversation — architecture / engagement");
+    const body = encodeURIComponent(
+      "Hi Srinath,\n\nI would like to book time to discuss a potential role or engagement.\n\nContext:\n- \n\nPreferred times (IST / my timezone):\n- \n\nThanks,"
+    );
+    return `mailto:${email}?subject=${subject}&body=${body}`;
+  }
+
+  function isLiveCalendarUrl(url) {
+    return Boolean(url && url.trim() && !/^REPLACE/i.test(url.trim()));
+  }
+
+  function renderCalendarBooking(profile) {
+    const booking = profile.calendarBooking;
+    const enabled = booking?.enabled === true;
+    const label = booking?.label || "Book a conversation";
+    const href = calendarBookingHref(profile);
+    const live = isLiveCalendarUrl(booking?.url);
+    const contactBook = $("#contact-book");
+    const note = $("#booking-note");
+    const embed = $("#calendar-embed");
+    const iframe = $("#calendar-iframe");
+
+    [contactBook].forEach((btn) => {
+      if (!btn) return;
+      if (!enabled || !href) {
+        btn.hidden = true;
+        return;
+      }
+      btn.hidden = false;
+      btn.textContent = label;
+      btn.href = href;
+      if (live) {
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+        btn.removeAttribute("title");
+      } else {
+        btn.removeAttribute("target");
+        btn.removeAttribute("rel");
+        btn.title = "Calendar link not set yet — opens email to request a slot";
+      }
+    });
+
+    if (note) {
+      if (enabled && booking?.note) {
+        note.hidden = false;
+        note.textContent = live
+          ? booking.note
+          : "Prefer a live slot? Use Book a conversation—it opens email with a short booking request for now. Once my public Google Calendar schedule is linked, you can pick a time directly here.";
+      } else {
+        note.hidden = true;
+      }
+    }
+
+    if (embed && iframe) {
+      if (enabled && booking?.embed && live) {
+        const src = booking.url.includes("?")
+          ? `${booking.url}${booking.url.includes("gv=") ? "" : "&gv=true"}`
+          : `${booking.url}?gv=true`;
+        iframe.src = src;
+        embed.hidden = false;
+      } else {
+        iframe.removeAttribute("src");
+        embed.hidden = true;
+      }
+    }
+  }
+
   function applyOpenToWork(profile, photoWrap) {
     const otw = profile.openToWork;
     const enabled = otw?.enabled === true;
@@ -250,14 +328,46 @@
     }
   }
 
+  function initBrandHome() {
+    const brand = document.querySelector('a.brand[href="#top"]');
+    if (!brand) return;
+
+    const goHome = ({ smooth = true } = {}) => {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({
+        top: 0,
+        behavior: smooth && !reduce ? "smooth" : "auto",
+      });
+      history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+      $(".site-header")?.classList.remove("is-hidden");
+      $(".mobile-contact")?.classList.remove("is-visible");
+    };
+
+    brand.addEventListener("click", (e) => {
+      e.preventDefault();
+      goHome({ smooth: true });
+    });
+
+    if (window.location.hash === "#top") {
+      goHome({ smooth: false });
+    }
+  }
+
   function initMobileChrome() {
     const header = $(".site-header");
     const fab = $(".mobile-contact");
+    const contact = $("#contact");
     if (!header || !fab) return;
 
     const mq = window.matchMedia("(max-width: 719px)");
     let lastY = window.scrollY;
     let ticking = false;
+
+    const isAtContact = () => {
+      if (!contact) return false;
+      const rect = contact.getBoundingClientRect();
+      return rect.top < window.innerHeight * 0.75;
+    };
 
     const apply = () => {
       ticking = false;
@@ -271,10 +381,15 @@
       const headerH = header.offsetHeight || 96;
       const scrollingDown = y > lastY + 2;
       const scrollingUp = y < lastY - 2;
+      const atContact = isAtContact();
 
       if (y <= headerH * 0.35) {
         header.classList.remove("is-hidden");
         fab.classList.remove("is-visible");
+      } else if (atContact) {
+        fab.classList.remove("is-visible");
+        if (scrollingDown) header.classList.add("is-hidden");
+        else if (scrollingUp) header.classList.remove("is-hidden");
       } else if (scrollingDown) {
         header.classList.add("is-hidden");
         fab.classList.add("is-visible");
@@ -359,6 +474,17 @@
         avail.textContent = `${profile.availability.primary}. ${profile.availability.secondary}. ${profile.availability.arrangements}.${tz}`;
       }
     }
+    const modes = $("#availability-modes");
+    if (modes) {
+      const list = profile.availability?.modes;
+      if (list?.length) {
+        modes.replaceChildren(...list.map((item) => el("li", { text: item })));
+        modes.hidden = false;
+      } else {
+        modes.replaceChildren();
+        modes.hidden = true;
+      }
+    }
   }
 
   async function enrichRepos(fallbackRepos) {
@@ -425,6 +551,7 @@
 
   async function init() {
     initThemeSwitcher();
+    initBrandHome();
     initMobileChrome();
 
     const heroInner = $(".hero-inner");
@@ -449,6 +576,7 @@
       renderCapabilities(profile.capabilities);
       renderNow(profile.now);
       renderContact(profile);
+      renderCalendarBooking(profile);
       await enrichRepos(repos);
       document.title = `${profile.name} — ${profile.title}`;
       const verEl = $("#site-version");
