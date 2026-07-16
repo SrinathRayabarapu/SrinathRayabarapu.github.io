@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "released": "2026-07-16",
-  "notes": "Hero profile photo, mobile scroll-aware header and Contact FAB, safe-area and tablet portrait polish."
+  "notes": "Hero spacing and photo alignment, Midnight Navy default theme, corrected LinkedIn URL, kicker copy order."
 }

@@ -307,9 +307,9 @@ a:hover {
 
 .hero {
   position: relative;
-  min-height: min(92vh, 820px);
+  min-height: auto;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
@@ -337,17 +337,33 @@ a:hover {
   position: relative;
   max-width: var(--max);
   margin: 0 auto;
-  padding: clamp(4rem, 12vh, 7rem) var(--space) clamp(3rem, 8vh, 5rem);
+  padding: clamp(1.35rem, 4vh, 2.35rem) var(--space) clamp(2rem, 5vh, 3.5rem);
   width: 100%;
   display: grid;
-  gap: 1.75rem;
-  align-items: center;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Mobile / tablet: photo above kicker */
+@media (max-width: 859px) {
+  .hero-inner {
+    gap: 1rem;
+  }
+
+  .hero-photo {
+    order: 1;
+  }
+
+  .hero-copy {
+    order: 2;
+  }
 }
 
 @media (min-width: 860px) {
   .hero-inner {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 3rem;
+    align-items: start;
   }
 
   .hero-copy {
@@ -356,6 +372,8 @@ a:hover {
 
   .hero-photo {
     order: 2;
+    align-self: start;
+    margin-top: 0;
   }
 }
 
