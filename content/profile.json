@@ -10,87 +10,87 @@
     "detail": "Staff+ / Principal / Architect · full-time or senior contract"
   },
   "welcome": {
-    "eyebrow": "Technical profile",
-    "text": "Staff+/Principal architecture and delivery leadership—built for hiring managers, VP Eng, and consulting partners who diligence on outcomes, NFRs, and organisational leverage."
+    "eyebrow": "A note before you scroll",
+    "text": "I put this site together so you can see how I think and what I have actually shipped—not a wall of buzzwords. If you are hiring for Staff+/Principal architecture, or exploring a senior contract engagement, this is the short path through my work."
   },
   "tagline": "I own architecture and delivery for mission-critical distributed systems—turning ambiguous business intent into production platforms that hold under load, regulation, and multi-geo delivery.",
   "sections": {
     "hero": {
-      "label": "Profile"
+      "label": "About me"
     },
     "impact": {
       "label": "Impact",
-      "title": "Outcomes under constraint",
-      "lead": "Signals from programmes where SLAs, peak throughput, and MTTR were contractual—not decorative dashboards."
+      "title": "What the numbers are for",
+      "lead": "I include these because abstracts alone do not show the pressure I have worked under. Each figure comes from programmes where SLAs, peak traffic, or recovery time had real consequences for customers and the business."
     },
     "cases": {
-      "label": "Evidence",
-      "title": "Selected delivery arcs",
-      "lead": "Constraints, design choices, and measured outcomes—written so Staff+/Principal peers and hiring loops can diligence quickly."
+      "label": "Case studies",
+      "title": "Stories behind the work",
+      "lead": "Below are a few delivery arcs I am comfortable putting in front of peers. For each one I tried to spell out the constraint, the choice we made, and what moved—so you can judge fit without a long screening call first."
     },
     "engagements": {
-      "label": "Engagement",
-      "title": "How I create leverage",
-      "lead": "Scopes where I am most effective: full-time Staff+/Principal/Architect roles, or senior contract architect engagements with international clients."
+      "label": "How I work with teams",
+      "title": "What I typically take on",
+      "lead": "People usually ask what “Staff+/Architect help” looks like in practice. These are the shapes of work where I have been most useful—whether as a full-time hire or as a senior contract architect with international stakeholders."
     },
     "experience": {
-      "label": "Career",
-      "title": "Enterprise contribution",
-      "lead": "Sixteen years across product engineering, PCI payments, and Staff+/Architect scope—summarised by company and role for rapid scan."
+      "label": "Experience",
+      "title": "Where I have spent my years",
+      "lead": "This is the longer view: sixteen years across product engineering, payments, and Staff+/Architect scope. I kept it company-by-company so you can see how the responsibility grew, not just a list of employers."
     },
     "capabilities": {
-      "label": "Operating model",
-      "title": "How I show up on programmes",
-      "lead": "Depth where it compounds: distributed systems, platform delivery, observability, and governance—grouped the way serious programmes hire."
+      "label": "Capabilities",
+      "title": "Tools and instincts I bring",
+      "lead": "I do not list every technology I have ever touched. What follows is how I actually show up on a programme—the stack depth and the leadership habits that tend to matter when systems and teams are both under stress."
     },
     "work": {
-      "label": "Public craft",
-      "title": "Systems thinking in the open",
-      "lead": "Curated repositories that keep distributed-systems judgment sharp beyond day-job delivery. Full profile on GitHub."
+      "label": "Open work",
+      "title": "What I build in public",
+      "lead": "Day jobs teach one kind of judgment; building in the open teaches another. These repositories are where I keep practicing distributed-systems craft when I am not on a client or product roadmap. Full profile on GitHub."
     },
     "now": {
-      "label": "Now",
-      "title": "Current focus",
-      "lead": "Selective conversations, deep work, and the craft I am actively sharpening."
+      "label": "Right now",
+      "title": "What I am concentrating on",
+      "lead": "A short snapshot of my current focus—conversations I am open to, and the deep work I am doing while I look for the right next engagement."
     },
     "contact": {
       "label": "Contact",
-      "title": "Start a conversation",
-      "lead": "Open to Staff+ / Principal / Technical Architect full-time roles, and selective senior independent consultant / contract architect engagements."
+      "title": "If you want to talk",
+      "lead": "If this profile feels like a match for a Staff+ / Principal / Technical Architect role—or a selective senior contract—I would rather have a focused conversation than a long form. Email or LinkedIn is the easiest start."
     }
   },
   "whyMe": {
-    "title": "Where I add principal-level leverage",
+    "title": "Why teams usually bring me in",
     "items": [
-      "I reduce blast radius of ambiguity: clear service boundaries, NFRs, and incremental roadmaps that survive production—not slideware architectures.",
-      "I couple deep platform craft (Java, Kafka, Kubernetes, observability) with ARB/RFC discipline so velocity does not trade away reliability.",
-      "I create organisational leverage: coach Tech Leads, align India/UK/US matrix stakeholders, and stay credible with C-level trade-off conversations."
+      "I am at my best when the problem is still fuzzy: I turn business intent into boundaries, NFRs, and a roadmap that can survive the first production incident—not a slide deck that dies in review.",
+      "I care about speed and reliability together. Deep platform craft (Java, Kafka, Kubernetes, observability) only helps if the team also has ARB/RFC habits that keep defects from compounding.",
+      "I have spent years bridging rooms—coaching Tech Leads on the ground while staying useful in C-level and multi-geo trade-off conversations across India, the UK, and the US."
     ]
   },
-  "footerThanks": "Thank you for your time. If you are evaluating Staff+/Principal architecture leadership or a senior contract engagement, I welcome a focused conversation.",
+  "footerThanks": "Thank you for reading this far. If something here feels useful for your team or search, I would be glad to talk.",
   "availability": {
     "primary": "Open to full-time Staff+ / Principal / Technical Architect roles",
     "secondary": "Selective senior independent consultant / contract architect engagements",
     "arrangements": "Remote India · international remote / relocation",
     "timezone": "IST (UTC+5:30) · overlap with EU / US East mornings by arrangement"
   },
-  "experienceLead": "Sixteen years across product engineering, PCI payments, and Staff+/Architect scope—summarised by company and role for rapid scan.",
+  "experienceLead": "This is the longer view: sixteen years across product engineering, payments, and Staff+/Architect scope. I kept it company-by-company so you can see how the responsibility grew, not just a list of employers.",
   "engagements": [
     {
       "title": "Architecture ownership",
-      "detail": "Reference architectures, domain boundaries, and incremental roadmaps for SLA-bound, multi-tenant platforms."
+      "detail": "I take responsibility for the shape of the system—reference architectures, service boundaries, and an incremental path that a team can actually execute against SLA pressure."
     },
     {
       "title": "Platform modernization",
-      "detail": "Kafka/CQRS, Kubernetes (EKS/AKS), and observability programmes that cut MTTR without ceremony for its own sake."
+      "detail": "I help programmes move from fragile monoliths or ad-hoc services toward Kafka/CQRS, Kubernetes, and observability that shortens MTTR—without inventing process for its own sake."
     },
     {
       "title": "Engineering governance",
-      "detail": "ARB/RFC cadence, Tech Lead coaching, and C-level liaison across India / UK / US delivery matrices."
+      "detail": "I set up ARB/RFC rhythms that teams respect, coach Tech Leads, and stay present when India / UK / US stakeholders need a clear technical point of contact."
     },
     {
       "title": "High-stakes paths",
-      "detail": "PCI-sensitive payments, multi-tenant SaaS, and 50K+ req/s class invoice workloads where failure modes are expensive."
+      "detail": "I have lived in the lanes where mistakes are expensive—PCI payments, multi-tenant SaaS, and invoice paths that spike past 50K requests per second."
     }
   ],
   "contact": {
@@ -106,9 +106,9 @@
     "institution": "JNTU Hyderabad, India"
   },
   "now": [
-    "Open to selective Staff+ / Principal / Architect full-time roles and senior contract engagements",
-    "Deep work on public systems craft: distributed KV engines, AI lab infrastructure, hexagonal and sidecar patterns",
-    "Recent Jio arc (through May 2026): ITSM SLA orchestration on EKS, ARB governance, and governed agentic AI adoption"
+    "I am open to the right Staff+ / Principal / Architect full-time role, and to selective senior contract work when the problem is worth the focus.",
+    "Outside interviews, I am deepening public systems craft—distributed KV engines, AI lab infrastructure, hexagonal and sidecar patterns.",
+    "My most recent full arc was at Jio through May 2026: ITSM SLA orchestration on EKS, ARB governance, and bringing agentic AI tooling in without abandoning architectural discipline."
   ],
   "impact": [
     { "value": "16", "label": "Years building distributed systems" },
