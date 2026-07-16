@@ -144,9 +144,17 @@
     const tz = profile.availability.timezone ? ` · ${profile.availability.timezone}` : "";
     $("#hero-meta").textContent = `${profile.location} · ${profile.availability.arrangements}${tz}`;
     const cvBtn = $("#hero-cv");
-    if (cvBtn) cvBtn.href = profile.resumePdf;
+    if (cvBtn) {
+      cvBtn.href = profile.resumePdf;
+      cvBtn.target = "_blank";
+      cvBtn.rel = "noopener noreferrer";
+    }
     const heroLinkedin = $("#hero-linkedin");
-    if (heroLinkedin && profile.contact?.linkedin) heroLinkedin.href = profile.contact.linkedin;
+    if (heroLinkedin && profile.contact?.linkedin) {
+      heroLinkedin.href = profile.contact.linkedin;
+      heroLinkedin.target = "_blank";
+      heroLinkedin.rel = "noopener noreferrer";
+    }
     const expLead = $("#experience-lead");
     if (expLead && profile.experienceLead) {
       expLead.textContent = profile.experienceLead;
@@ -255,14 +263,36 @@
     if (email) {
       email.href = `mailto:${profile.contact.email}`;
       email.textContent = profile.contact.email;
+      email.target = "_blank";
+      email.rel = "noopener noreferrer";
+    }
+    const emailBtn = $("#contact-email-btn");
+    if (emailBtn) {
+      emailBtn.href = `mailto:${profile.contact.email}`;
+      emailBtn.target = "_blank";
+      emailBtn.rel = "noopener noreferrer";
     }
     if (linkedin) {
       linkedin.href = profile.contact.linkedin;
       linkedin.textContent = profile.contact.linkedin.replace(/^https?:\/\//, "");
+      linkedin.target = "_blank";
+      linkedin.rel = "noopener noreferrer";
     }
-    if (linkedinBtn) linkedinBtn.href = profile.contact.linkedin;
-    if (github) github.href = profile.contact.github;
-    if (cv) cv.href = profile.resumePdf;
+    if (linkedinBtn) {
+      linkedinBtn.href = profile.contact.linkedin;
+      linkedinBtn.target = "_blank";
+      linkedinBtn.rel = "noopener noreferrer";
+    }
+    if (github) {
+      github.href = profile.contact.github;
+      github.target = "_blank";
+      github.rel = "noopener noreferrer";
+    }
+    if (cv) {
+      cv.href = profile.resumePdf;
+      cv.target = "_blank";
+      cv.rel = "noopener noreferrer";
+    }
     const avail = $("#availability-text");
     if (avail) {
       const tz = profile.availability.timezone ? ` ${profile.availability.timezone}.` : "";
