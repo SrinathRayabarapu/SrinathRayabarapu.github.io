@@ -359,6 +359,17 @@
         avail.textContent = `${profile.availability.primary}. ${profile.availability.secondary}. ${profile.availability.arrangements}.${tz}`;
       }
     }
+    const modes = $("#availability-modes");
+    if (modes) {
+      const list = profile.availability?.modes;
+      if (list?.length) {
+        modes.replaceChildren(...list.map((item) => el("li", { text: item })));
+        modes.hidden = false;
+      } else {
+        modes.replaceChildren();
+        modes.hidden = true;
+      }
+    }
   }
 
   async function enrichRepos(fallbackRepos) {

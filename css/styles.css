@@ -883,6 +883,15 @@ a:hover {
   background: var(--ink-soft);
 }
 
+.availability-modes {
+  margin: 0 0 1.35rem;
+}
+
+.availability-modes li {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--copper) 40%, var(--line));
+}
+
 .repo-grid {
   display: grid;
   gap: 1rem;

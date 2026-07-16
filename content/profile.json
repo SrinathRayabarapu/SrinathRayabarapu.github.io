@@ -7,11 +7,11 @@
   "openToWork": {
     "enabled": true,
     "label": "Open to work",
-    "detail": "Staff+ / Principal / Architect · full-time or senior contract"
+    "detail": "Full-time · Remote · Contract · B2B consulting · Training · Bangalore & international · relocation"
   },
   "welcome": {
     "eyebrow": "A note before you scroll",
-    "text": "I put this site together so you can see how I think and what I have actually shipped—not a wall of buzzwords. If you are hiring for Staff+/Principal architecture, or exploring a senior contract engagement, this is the short path through my work."
+    "text": "I put this site together so you can see how I think and what I have actually shipped—not a wall of buzzwords. I am open to full-time, remote, contract, B2B consulting, and training opportunities in Bangalore and internationally—and to relocation when the work is compelling."
   },
   "tagline": "I own architecture and delivery for mission-critical distributed systems—turning ambiguous business intent into production platforms that hold under load, regulation, and multi-geo delivery.",
   "sections": {
@@ -31,7 +31,7 @@
     "engagements": {
       "label": "How I work with teams",
       "title": "What I typically take on",
-      "lead": "People usually ask what “Staff+/Architect help” looks like in practice. These are the shapes of work where I have been most useful—whether as a full-time hire or as a senior contract architect with international stakeholders."
+      "lead": "People usually ask what “Staff+/Architect help” looks like in practice. These are the shapes of work where I have been most useful—as a full-time hire, remote or on-site, or through contract, B2B consulting, and training engagements with Bangalore and international stakeholders."
     },
     "experience": {
       "label": "Experience",
@@ -51,12 +51,12 @@
     "now": {
       "label": "Right now",
       "title": "What I am concentrating on",
-      "lead": "A short snapshot of my current focus—conversations I am open to, and the deep work I am doing while I look for the right next engagement."
+      "lead": "A short snapshot of where I am open to engage—and the deep work I am doing while I look for the right next opportunity."
     },
     "contact": {
       "label": "Contact",
       "title": "If you want to talk",
-      "lead": "If this profile feels like a match for a Staff+ / Principal / Technical Architect role—or a selective senior contract—I would rather have a focused conversation than a long form. Email or LinkedIn is the easiest start."
+      "lead": "I am open to full-time roles, remote work, contractual engagements, B2B consulting, and training—based in Bangalore, India, and available internationally. I will also relocate when the opportunity is exciting. Email or LinkedIn is the easiest start."
     }
   },
   "whyMe": {
@@ -70,9 +70,19 @@
   "footerThanks": "Thank you for reading this far. If something here feels useful for your team or search, I would be glad to talk.",
   "availability": {
     "primary": "Open to full-time Staff+ / Principal / Technical Architect roles",
-    "secondary": "Selective senior independent consultant / contract architect engagements",
-    "arrangements": "Remote India · international remote / relocation",
-    "timezone": "IST (UTC+5:30) · overlap with EU / US East mornings by arrangement"
+    "secondary": "Also open to remote work, contractual engagements, B2B consulting, and training",
+    "arrangements": "Bangalore · India remote · international remote · relocation for the right opportunity",
+    "timezone": "IST (UTC+5:30) · overlap with EU / US East mornings by arrangement",
+    "modes": [
+      "Full-time",
+      "Remote",
+      "Contract",
+      "B2B consulting",
+      "Training",
+      "Bangalore / India",
+      "International",
+      "Relocation"
+    ]
   },
   "experienceLead": "This is the longer view: sixteen years across product engineering, payments, and Staff+/Architect scope. I kept it company-by-company so you can see how the responsibility grew, not just a list of employers.",
   "engagements": [
@@ -106,7 +116,7 @@
     "institution": "JNTU Hyderabad, India"
   },
   "now": [
-    "I am open to the right Staff+ / Principal / Architect full-time role, and to selective senior contract work when the problem is worth the focus.",
+    "I am open to full-time, remote, contractual, B2B consulting, and training opportunities in Bangalore and internationally—and to relocating when the work is exciting.",
     "Outside interviews, I am deepening public systems craft—distributed KV engines, AI lab infrastructure, hexagonal and sidecar patterns.",
     "My most recent full arc was at Jio through May 2026: ITSM SLA orchestration on EKS, ARB governance, and bringing agentic AI tooling in without abandoning architectural discipline."
   ],
