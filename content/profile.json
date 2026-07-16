@@ -1,38 +1,96 @@
 {
   "name": "Srinath Rayabarapu",
-  "title": "Technical Architect · Staff-level Engineer",
+  "title": "Technical Architect · Staff / Principal-level Engineer",
   "location": "Bangalore, India",
-  "kicker": "Staff+ / Architect · Bangalore",
+  "kicker": "Staff+ / Principal · Architect · Bangalore",
   "photo": "assets/profile.png",
   "openToWork": {
     "enabled": true,
     "label": "Open to work",
-    "detail": "Staff+ / Architect · full-time or senior contract"
+    "detail": "Staff+ / Principal / Architect · full-time or senior contract"
   },
-  "tagline": "I design and modernize mission-critical distributed systems at the intersection of business intent and engineering execution—across telecom, retail, and enterprise SaaS.",
+  "welcome": {
+    "eyebrow": "Technical profile",
+    "text": "Staff+/Principal architecture and delivery leadership—built for hiring managers, VP Eng, and consulting partners who diligence on outcomes, NFRs, and organisational leverage."
+  },
+  "tagline": "I own architecture and delivery for mission-critical distributed systems—turning ambiguous business intent into production platforms that hold under load, regulation, and multi-geo delivery.",
+  "sections": {
+    "hero": {
+      "label": "Profile"
+    },
+    "impact": {
+      "label": "Impact",
+      "title": "Outcomes under constraint",
+      "lead": "Signals from programmes where SLAs, peak throughput, and MTTR were contractual—not decorative dashboards."
+    },
+    "cases": {
+      "label": "Evidence",
+      "title": "Selected delivery arcs",
+      "lead": "Constraints, design choices, and measured outcomes—written so Staff+/Principal peers and hiring loops can diligence quickly."
+    },
+    "engagements": {
+      "label": "Engagement",
+      "title": "How I create leverage",
+      "lead": "Scopes where I am most effective: full-time Staff+/Principal/Architect roles, or senior contract architect engagements with international clients."
+    },
+    "experience": {
+      "label": "Career",
+      "title": "Enterprise contribution",
+      "lead": "Sixteen years across product engineering, PCI payments, and Staff+/Architect scope—summarised by company and role for rapid scan."
+    },
+    "capabilities": {
+      "label": "Operating model",
+      "title": "How I show up on programmes",
+      "lead": "Depth where it compounds: distributed systems, platform delivery, observability, and governance—grouped the way serious programmes hire."
+    },
+    "work": {
+      "label": "Public craft",
+      "title": "Systems thinking in the open",
+      "lead": "Curated repositories that keep distributed-systems judgment sharp beyond day-job delivery. Full profile on GitHub."
+    },
+    "now": {
+      "label": "Now",
+      "title": "Current focus",
+      "lead": "Selective conversations, deep work, and the craft I am actively sharpening."
+    },
+    "contact": {
+      "label": "Contact",
+      "title": "Start a conversation",
+      "lead": "Open to Staff+ / Principal / Technical Architect full-time roles, and selective senior independent consultant / contract architect engagements."
+    }
+  },
+  "whyMe": {
+    "title": "Where I add principal-level leverage",
+    "items": [
+      "I reduce blast radius of ambiguity: clear service boundaries, NFRs, and incremental roadmaps that survive production—not slideware architectures.",
+      "I couple deep platform craft (Java, Kafka, Kubernetes, observability) with ARB/RFC discipline so velocity does not trade away reliability.",
+      "I create organisational leverage: coach Tech Leads, align India/UK/US matrix stakeholders, and stay credible with C-level trade-off conversations."
+    ]
+  },
+  "footerThanks": "Thank you for your time. If you are evaluating Staff+/Principal architecture leadership or a senior contract engagement, I welcome a focused conversation.",
   "availability": {
     "primary": "Open to full-time Staff+ / Principal / Technical Architect roles",
-    "secondary": "Available for senior independent consultant / contract architect engagements",
+    "secondary": "Selective senior independent consultant / contract architect engagements",
     "arrangements": "Remote India · international remote / relocation",
     "timezone": "IST (UTC+5:30) · overlap with EU / US East mornings by arrangement"
   },
-  "experienceLead": "16 years from product engineering through payments and Staff+/Architect scope.",
+  "experienceLead": "Sixteen years across product engineering, PCI payments, and Staff+/Architect scope—summarised by company and role for rapid scan.",
   "engagements": [
     {
-      "title": "Architecture & delivery leadership",
-      "detail": "Own reference architectures, service boundaries, and incremental roadmaps for SLA-bound platforms."
+      "title": "Architecture ownership",
+      "detail": "Reference architectures, domain boundaries, and incremental roadmaps for SLA-bound, multi-tenant platforms."
     },
     {
       "title": "Platform modernization",
-      "detail": "Kafka/CQRS, Kubernetes (EKS/AKS), and observability programmes that reduce MTTR without theatre."
+      "detail": "Kafka/CQRS, Kubernetes (EKS/AKS), and observability programmes that cut MTTR without ceremony for its own sake."
     },
     {
-      "title": "Governance that ships",
-      "detail": "ARB/RFC discipline, Tech Lead coaching, and C-level liaison across India / UK / US matrix teams."
+      "title": "Engineering governance",
+      "detail": "ARB/RFC cadence, Tech Lead coaching, and C-level liaison across India / UK / US delivery matrices."
     },
     {
-      "title": "Regulated & high-throughput paths",
-      "detail": "PCI-sensitive payments, multi-tenant SaaS, and 50K+ req/s class invoice workloads."
+      "title": "High-stakes paths",
+      "detail": "PCI-sensitive payments, multi-tenant SaaS, and 50K+ req/s class invoice workloads where failure modes are expensive."
     }
   ],
   "contact": {
@@ -48,9 +106,9 @@
     "institution": "JNTU Hyderabad, India"
   },
   "now": [
-    "Available immediately for Staff+ / Principal / Technical Architect full-time roles and senior contract engagements",
-    "Deepening public systems craft: distributed KV engines, AI lab infrastructure, hexagonal and sidecar patterns",
-    "Recent Jio arc (through May 2026): ITSM SLA orchestration on EKS, ARB governance, and agentic AI tooling adoption"
+    "Open to selective Staff+ / Principal / Architect full-time roles and senior contract engagements",
+    "Deep work on public systems craft: distributed KV engines, AI lab infrastructure, hexagonal and sidecar patterns",
+    "Recent Jio arc (through May 2026): ITSM SLA orchestration on EKS, ARB governance, and governed agentic AI adoption"
   ],
   "impact": [
     { "value": "16", "label": "Years building distributed systems" },

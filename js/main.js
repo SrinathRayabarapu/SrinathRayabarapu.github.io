@@ -135,6 +135,67 @@
     list.replaceChildren(...now.map((item) => el("li", { className: "reveal", text: item })));
   }
 
+  function setText(id, value) {
+    const node = $(id.startsWith("#") ? id : `#${id}`);
+    if (node && value != null && value !== "") node.textContent = value;
+  }
+
+  function renderWelcome(welcome) {
+    if (!welcome) return;
+    setText("welcome-eyebrow", welcome.eyebrow);
+    setText("welcome-text", welcome.text);
+  }
+
+  function renderSections(sections) {
+    if (!sections) return;
+    const map = {
+      hero: ["hero-section-label"],
+      impact: ["impact-label", "impact-title", "impact-lead"],
+      cases: ["cases-label", "cases-title", "cases-lead"],
+      engagements: ["engagements-label", "engagements-title", "engagements-lead"],
+      experience: ["experience-label", "experience-title", "experience-lead"],
+      capabilities: ["capabilities-label", "capabilities-title", "capabilities-lead"],
+      work: ["work-label", "work-title", "work-lead"],
+      now: ["now-label", "now-title", "now-lead"],
+      contact: ["contact-label", "contact-title", "availability-text"],
+    };
+    Object.entries(map).forEach(([key, ids]) => {
+      const s = sections[key];
+      if (!s) return;
+      if (ids[0] && s.label) setText(ids[0], s.label);
+      if (ids[1] && s.title) setText(ids[1], s.title);
+      if (ids[2] && s.lead) {
+        const leadEl = $(`#${ids[2]}`);
+        if (!leadEl) return;
+        if (key === "work") {
+          const href =
+            ($("#contact-github") && $("#contact-github").href) ||
+            "https://github.com/SrinathRayabarapu";
+          const base = s.lead.replace(/\s*Full profile on GitHub\.?$/i, "").trim();
+          leadEl.replaceChildren(
+            document.createTextNode(`${base} Full profile on `),
+            el("a", { href, target: "_blank", rel: "noopener noreferrer", text: "GitHub" }),
+            document.createTextNode(".")
+          );
+        } else {
+          leadEl.textContent = s.lead;
+        }
+      }
+    });
+  }
+
+  function renderWhyMe(whyMe) {
+    const wrap = $("#why-me");
+    const list = $("#why-me-list");
+    const title = $("#why-me-title");
+    if (!wrap || !list || !whyMe?.items?.length) return;
+    if (title && whyMe.title) title.textContent = whyMe.title;
+    list.replaceChildren(
+      ...whyMe.items.map((item) => el("li", { text: item }))
+    );
+    wrap.hidden = false;
+  }
+
   function renderHero(profile) {
     $("#hero-name").textContent = profile.name;
     $("#hero-role").textContent = profile.title;
@@ -154,10 +215,6 @@
       heroLinkedin.href = profile.contact.linkedin;
       heroLinkedin.target = "_blank";
       heroLinkedin.rel = "noopener noreferrer";
-    }
-    const expLead = $("#experience-lead");
-    if (expLead && profile.experienceLead) {
-      expLead.textContent = profile.experienceLead;
     }
     const photoWrap = $("#hero-photo");
     const photoImg = $("#hero-photo-img");
@@ -295,8 +352,12 @@
     }
     const avail = $("#availability-text");
     if (avail) {
-      const tz = profile.availability.timezone ? ` ${profile.availability.timezone}.` : "";
-      avail.textContent = `${profile.availability.primary}. ${profile.availability.secondary}. ${profile.availability.arrangements}.${tz}`;
+      if (profile.sections?.contact?.lead) {
+        avail.textContent = profile.sections.contact.lead;
+      } else {
+        const tz = profile.availability.timezone ? ` ${profile.availability.timezone}.` : "";
+        avail.textContent = `${profile.availability.primary}. ${profile.availability.secondary}. ${profile.availability.arrangements}.${tz}`;
+      }
     }
   }
 
@@ -374,9 +435,12 @@
         loadJSON("content/profile.json"),
         loadJSON("content/cases.json"),
         loadJSON("content/repos.json"),
-        loadJSON("content/version.json").catch(() => ({ version: "1.1.0" })),
+        loadJSON("content/version.json").catch(() => ({ version: "2.0.0" })),
       ]);
 
+      renderWelcome(profile.welcome);
+      renderSections(profile.sections);
+      renderWhyMe(profile.whyMe);
       renderHero(profile);
       renderImpact(profile.impact);
       renderCases(cases);
@@ -392,6 +456,8 @@
         verEl.textContent = `v${version.version}`;
         verEl.title = version.notes || "";
       }
+      const thanks = $("#footer-thanks");
+      if (thanks && profile.footerThanks) thanks.textContent = profile.footerThanks;
     } catch (err) {
       console.error(err);
       const fail = $("#boot-error");
