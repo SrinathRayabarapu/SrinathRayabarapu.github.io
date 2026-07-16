@@ -20,11 +20,60 @@ Recruiter-facing single source of truth: positioning, impact metrics, case studi
 
 JSON is loaded via `fetch`, so open through a static server (not `file://`):
 
+### Start
+
 ```bash
-cd SrinathRayabarapu.github.io
+cd ~/IdeaProjects/SrinathRayabarapu.github.io
 python3 -m http.server 8080
 # → http://localhost:8080
 ```
+
+### Stop
+
+In the terminal where the server is running, press `Ctrl+C`.
+
+If it was started in the background or the terminal is gone:
+
+```bash
+lsof -i :8080 -t | xargs kill
+# or, if the process won't exit:
+lsof -i :8080 -t | xargs kill -9
+```
+
+## Ship changes (branch → PR → release)
+
+Use a feature branch and PR so changes are reviewable before `main` goes live on GitHub Pages.
+
+```bash
+cd ~/IdeaProjects/SrinathRayabarapu.github.io
+git checkout main && git pull origin main
+git checkout -b docs/your-change-slug
+
+# edit files, then:
+git add .
+git commit -m "docs: describe your change"
+git push -u origin HEAD
+
+gh pr create --title "Your PR title" --body "$(cat <<'EOF'
+## Summary
+- …
+
+## Test plan
+- [ ] Local preview on http://localhost:8080
+EOF
+)"
+```
+
+After merge, cut a release tag (see [`DEPLOYMENT.md`](DEPLOYMENT.md)):
+
+```bash
+git checkout main && git pull origin main
+git tag -a v1.2.1 -m "v1.2.1 — short description"
+git push origin v1.2.1
+gh release create v1.2.1 --title "v1.2.1" --notes "### Changes\n- …"
+```
+
+Update `content/version.json` in the same PR when the ship is user-visible (footer version).
 
 ## Update content
 
