@@ -71,8 +71,8 @@
   "availability": {
     "primary": "Open to full-time Staff+ / Principal / Technical Architect roles",
     "secondary": "Also open to remote work, contractual engagements, B2B consulting, and training",
-    "arrangements": "Bangalore · India remote · international remote · relocation for the right opportunity",
-    "timezone": "IST (UTC+5:30) · overlap with EU / US East mornings by arrangement",
+    "arrangements": "Bangalore · India remote · International remote · Relocation for the right opportunity",
+    "timezone": "IST (UTC+5:30) · Overlap with EU / US East mornings by arrangement",
     "modes": [
       "Full-time",
       "Remote",
@@ -124,7 +124,7 @@
   },
   "now": [
     "I am open to full-time, remote, contractual, B2B consulting, and training opportunities in Bangalore and internationally—and to relocating when the work is exciting.",
-    "Outside interviews, I am deepening public systems craft—distributed KV engines, AI lab infrastructure, hexagonal and sidecar patterns.",
+    "Outside interviews, I am deepening my understanding and hands-on practice of how large-scale companies engineer their platforms—exploring architectural patterns, microservice patterns, database patterns, and the trade-offs that only show up at serious scale.",
     "My most recent full arc was at Jio through May 2026: ITSM SLA orchestration on EKS, ARB governance, and bringing agentic AI tooling in without abandoning architectural discipline."
   ],
   "impact": [
