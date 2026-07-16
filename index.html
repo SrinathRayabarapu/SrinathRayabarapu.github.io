@@ -102,11 +102,21 @@
     </div>
   </header>
 
+  <aside class="welcome-banner" id="welcome-banner" aria-label="Welcome">
+    <div class="welcome-inner">
+      <p class="welcome-eyebrow" id="welcome-eyebrow">Welcome</p>
+      <p class="welcome-text" id="welcome-text">
+        A technical profile for hiring managers and partners who need Staff+/Architect depth—with evidence, not slogans.
+      </p>
+    </div>
+  </aside>
+
   <main id="main">
-    <section class="hero" id="top" aria-label="Introduction">
+    <section class="hero" id="top" aria-label="Who am I">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-inner">
         <div class="hero-copy">
+          <p class="section-label hero-section-label" id="hero-section-label">Who am I?</p>
           <div class="hero-photo" id="hero-photo" hidden>
             <img id="hero-photo-img" src="" alt="Portrait of Srinath Rayabarapu" width="184" height="184" />
             <span class="open-to-work-badge" id="open-to-work-badge" hidden>
@@ -124,7 +134,7 @@
             <a class="btn btn-ghost" id="hero-linkedin" href="https://www.linkedin.com/in/srinathrayabarapu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a class="btn btn-ghost" href="#contact">Contact</a>
           </div>
-          <p class="hero-meta" id="hero-meta">Bangalore, India · Bangalore · remote India · international remote / relocation</p>
+          <p class="hero-meta" id="hero-meta">Bangalore, India · remote India · international remote / relocation</p>
         </div>
       </div>
     </section>
@@ -133,14 +143,21 @@
       Content failed to load. Please refresh, or open this site via GitHub Pages / a local static server.
     </p>
 
-    <section class="impact" id="impact" aria-label="Impact metrics">
+    <section class="impact" id="impact" aria-label="What have I delivered">
+      <div class="impact-intro">
+        <p class="section-label" id="impact-label">Outcomes</p>
+        <h2 id="impact-title">What have I delivered?</h2>
+        <p class="section-lead" id="impact-lead">
+          Numbers from programmes where uptime, throughput, and recovery time were non-negotiable—not vanity metrics.
+        </p>
+      </div>
       <div class="impact-grid" id="impact-grid"></div>
     </section>
 
     <section class="section" id="cases">
-      <p class="section-label">Evidence</p>
-      <h2>Case studies</h2>
-      <p class="section-lead">
+      <p class="section-label" id="cases-label">Evidence</p>
+      <h2 id="cases-title">Projects that prove it</h2>
+      <p class="section-lead" id="cases-lead">
         Selected delivery arcs with constraints, design choices, and measurable outcomes—
         structured for due diligence by hiring managers and consulting partners.
       </p>
@@ -148,47 +165,52 @@
     </section>
 
     <section class="section" id="engagements">
-      <p class="section-label">How I engage</p>
-      <h2>Engagement models</h2>
-      <p class="section-lead">
-        Typical scopes for full-time Staff+/Architect roles and senior contract work with international clients.
+      <p class="section-label" id="engagements-label">What I offer</p>
+      <h2 id="engagements-title">How teams engage me</h2>
+      <p class="section-lead" id="engagements-lead">
+        Typical scopes for full-time Staff+/Architect roles and senior contract work with international clients—plus why programmes bring me in.
       </p>
+      <div class="why-me reveal" id="why-me" hidden>
+        <h3 class="why-me-title" id="why-me-title">Why teams choose me</h3>
+        <ul class="why-me-list" id="why-me-list"></ul>
+      </div>
       <div class="engage-grid" id="engage-grid"></div>
     </section>
 
     <section class="section" id="experience">
-      <p class="section-label">Career</p>
-      <h2>Experience</h2>
-      <p class="section-lead" id="experience-lead">16 years from product engineering through payments and Staff+/Architect scope.</p>
+      <p class="section-label" id="experience-label">Career</p>
+      <h2 id="experience-title">Where have I contributed?</h2>
+      <p class="section-lead" id="experience-lead">Sixteen years of enterprise contribution—from product engineering through payments and Staff+/Architect scope—summarised by company and role.</p>
       <div class="timeline" id="timeline"></div>
     </section>
 
     <section class="section" id="capabilities">
-      <p class="section-label">Stack</p>
-      <h2>Capabilities</h2>
-      <p class="section-lead">Grouped for how programmes actually hire—not a dump of every tool ever touched.</p>
+      <p class="section-label" id="capabilities-label">Differentiators</p>
+      <h2 id="capabilities-title">What sets my craft apart?</h2>
+      <p class="section-lead" id="capabilities-lead">Grouped the way programmes actually hire—depth in distributed systems, platform delivery, and governance—not a dump of every tool ever touched.</p>
       <div class="cap-grid" id="cap-grid"></div>
     </section>
 
     <section class="section" id="work">
-      <p class="section-label">Public craft</p>
-      <h2>Selected open work</h2>
-      <p class="section-lead">
-        Curated repositories that signal ongoing systems thinking. Full profile on
+      <p class="section-label" id="work-label">Public craft</p>
+      <h2 id="work-title">What do I contribute openly?</h2>
+      <p class="section-lead" id="work-lead">
+        Curated repositories that signal ongoing systems thinking beyond day-job delivery. Full profile on
         <a href="https://github.com/SrinathRayabarapu" target="_blank" rel="noopener noreferrer">GitHub</a>.
       </p>
       <div class="repo-grid" id="repo-grid"></div>
     </section>
 
     <section class="section" id="now">
-      <p class="section-label">Now</p>
-      <h2>Currently focused on</h2>
+      <p class="section-label" id="now-label">Now</p>
+      <h2 id="now-title">What am I focused on?</h2>
+      <p class="section-lead" id="now-lead">Immediate availability, deep work, and the craft I’m sharpening right now.</p>
       <ul class="now-list" id="now-list"></ul>
     </section>
 
     <section class="section" id="contact">
-      <p class="section-label">Engage</p>
-      <h2>Contact</h2>
+      <p class="section-label" id="contact-label">Reach out</p>
+      <h2 id="contact-title">How can you engage me?</h2>
       <div class="contact-panel reveal">
         <p id="availability-text">
           Open to full-time Staff+ / Principal / Technical Architect roles. Also open to senior independent
@@ -211,11 +233,12 @@
   <a class="btn btn-primary mobile-contact" href="#contact">Contact</a>
 
   <footer class="site-footer">
+    <p class="footer-thanks" id="footer-thanks">Thank you for visiting—if something here resonates, I’d welcome a conversation.</p>
     <p>
       © <span id="year"></span> Srinath Rayabarapu ·
       <a href="https://srinathrayabarapu.github.io/">srinathrayabarapu.github.io</a> ·
       MCA, JNTU Hyderabad ·
-      <span class="site-version" id="site-version">v1.1.0</span>
+      <span class="site-version" id="site-version">v2.0.0</span>
     </p>
   </footer>
 

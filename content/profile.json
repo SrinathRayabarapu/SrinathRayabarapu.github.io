@@ -9,14 +9,72 @@
     "label": "Open to work",
     "detail": "Staff+ / Architect · full-time or senior contract"
   },
+  "welcome": {
+    "eyebrow": "Welcome",
+    "text": "A technical profile for hiring managers and partners who need Staff+/Architect depth—with evidence, not slogans."
+  },
   "tagline": "I design and modernize mission-critical distributed systems at the intersection of business intent and engineering execution—across telecom, retail, and enterprise SaaS.",
+  "sections": {
+    "hero": {
+      "label": "Who am I?"
+    },
+    "impact": {
+      "label": "Outcomes",
+      "title": "What have I delivered?",
+      "lead": "Numbers from programmes where uptime, throughput, and recovery time were non-negotiable—not vanity metrics."
+    },
+    "cases": {
+      "label": "Evidence",
+      "title": "Projects that prove it",
+      "lead": "Selected delivery arcs with constraints, design choices, and measurable outcomes—structured for due diligence by hiring managers and consulting partners."
+    },
+    "engagements": {
+      "label": "What I offer",
+      "title": "How teams engage me",
+      "lead": "Typical scopes for full-time Staff+/Architect roles and senior contract work with international clients—plus why programmes bring me in."
+    },
+    "experience": {
+      "label": "Career",
+      "title": "Where have I contributed?",
+      "lead": "Sixteen years of enterprise contribution—from product engineering through payments and Staff+/Architect scope—summarised by company and role."
+    },
+    "capabilities": {
+      "label": "Differentiators",
+      "title": "What sets my craft apart?",
+      "lead": "Grouped the way programmes actually hire—depth in distributed systems, platform delivery, and governance—not a dump of every tool ever touched."
+    },
+    "work": {
+      "label": "Public craft",
+      "title": "What do I contribute openly?",
+      "lead": "Curated repositories that signal ongoing systems thinking beyond day-job delivery. Full profile on GitHub."
+    },
+    "now": {
+      "label": "Now",
+      "title": "What am I focused on?",
+      "lead": "Immediate availability, deep work, and the craft I’m sharpening right now."
+    },
+    "contact": {
+      "label": "Reach out",
+      "title": "How can you engage me?",
+      "lead": "Open to full-time Staff+ / Principal / Technical Architect roles and senior independent consultant / contract architect engagements."
+    }
+  },
+  "whyMe": {
+    "title": "Why teams choose me",
+    "items": [
+      "I translate business intent into architecture that ships—reference designs, boundaries, and roadmaps that survive contact with production.",
+      "I pair depth (Java, Kafka, Kubernetes, observability) with governance that reduces defects without slowing delivery.",
+      "I operate comfortably with C-level stakeholders and cross-geo matrix teams while coaching Tech Leads on the ground."
+    ]
+  },
+  "footerThanks": "Thank you for visiting—if something here resonates, I’d welcome a conversation.",
   "availability": {
     "primary": "Open to full-time Staff+ / Principal / Technical Architect roles",
     "secondary": "Available for senior independent consultant / contract architect engagements",
     "arrangements": "Remote India · international remote / relocation",
     "timezone": "IST (UTC+5:30) · overlap with EU / US East mornings by arrangement"
   },
-  "experienceLead": "16 years from product engineering through payments and Staff+/Architect scope.",
+  "experienceLead": "Sixteen years of enterprise contribution—from product engineering through payments and Staff+/Architect scope—summarised by company and role.",
   "engagements": [
     {
       "title": "Architecture & delivery leadership",
