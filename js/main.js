@@ -161,7 +161,35 @@
       };
       photoImg.onload = () => {
         photoWrap.hidden = false;
+        applyOpenToWork(profile, photoWrap);
       };
+    }
+    applyOpenToWork(profile, photoWrap);
+  }
+
+  function applyOpenToWork(profile, photoWrap) {
+    const otw = profile.openToWork;
+    const enabled = otw?.enabled === true;
+    const label = otw?.label || "Open to work";
+    const pill = $("#open-to-work-pill");
+    const pillText = $("#open-to-work-pill-text");
+    const frame = $("#open-to-work-frame");
+    const frameText = $("#open-to-work-frame-text");
+    const photoVisible = photoWrap && !photoWrap.hidden;
+    const isDesktop = window.matchMedia("(min-width: 860px)").matches;
+
+    if (pill) {
+      pill.hidden = !enabled || (isDesktop && photoVisible);
+      if (pillText) pillText.textContent = label;
+      if (enabled && otw?.detail) pill.title = otw.detail;
+    }
+    if (frame) {
+      frame.hidden = !enabled || !photoVisible;
+      if (frameText) frameText.textContent = label;
+      if (enabled && otw?.detail) frame.title = otw.detail;
+    }
+    if (photoWrap) {
+      photoWrap.classList.toggle("is-open-to-work", enabled && photoVisible);
     }
   }
 
@@ -319,6 +347,14 @@
     const heroInner = $(".hero-inner");
     if (heroInner) heroInner.classList.add("is-visible");
 
+    let profileForOtw = null;
+    const photoWrap = $("#hero-photo");
+
+    const onOtwResize = () => {
+      if (profileForOtw) applyOpenToWork(profileForOtw, photoWrap);
+    };
+    window.addEventListener("resize", onOtwResize, { passive: true });
+
     try {
       const [profile, cases, repos, version] = await Promise.all([
         loadJSON("content/profile.json"),
@@ -328,6 +364,7 @@
       ]);
 
       renderHero(profile);
+      profileForOtw = profile;
       renderImpact(profile.impact);
       renderCases(cases);
       renderEngagements(profile.engagements);

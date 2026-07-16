@@ -4,6 +4,11 @@
   "location": "Bangalore, India",
   "kicker": "Staff+ / Architect · Bangalore",
   "photo": "assets/profile.png",
+  "openToWork": {
+    "enabled": true,
+    "label": "Open to work",
+    "detail": "Staff+ / Architect · full-time or senior contract"
+  },
   "tagline": "I design and modernize mission-critical distributed systems at the intersection of business intent and engineering execution—across telecom, retail, and enterprise SaaS.",
   "availability": {
     "primary": "Open to full-time Staff+ / Principal / Technical Architect roles",
