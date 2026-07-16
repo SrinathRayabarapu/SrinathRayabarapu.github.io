@@ -13,6 +13,8 @@ Recruiter-facing single source of truth: positioning, impact metrics, case studi
 - Static HTML / CSS / vanilla JS (zero build step)
 - Content in `content/*.json`
 - Hosted on GitHub Pages from `main` / root
+- **Themes** (user-switchable, persisted in `localStorage`): Ink Copper · Midnight Navy · Executive Light · Graphite Teal · Swiss Studio
+- **Versioning:** `content/version.json` + Git tags / GitHub Releases — see [`DEPLOYMENT.md`](DEPLOYMENT.md)
 
 ## Local preview
 

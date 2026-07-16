@@ -2,6 +2,40 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
+  const THEMES = [
+    "ink-copper",
+    "midnight-navy",
+    "executive-light",
+    "graphite-teal",
+    "swiss-studio",
+  ];
+  const THEME_KEY = "sr-portfolio-theme";
+
+  function applyTheme(theme) {
+    const next = THEMES.includes(theme) ? theme : "ink-copper";
+    document.documentElement.setAttribute("data-theme", next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      /* private mode */
+    }
+    const select = $("#theme-select");
+    if (select) select.value = next;
+  }
+
+  function initThemeSwitcher() {
+    const select = $("#theme-select");
+    if (!select) return;
+    let current = "ink-copper";
+    try {
+      current = localStorage.getItem(THEME_KEY) || "ink-copper";
+    } catch {
+      current = document.documentElement.getAttribute("data-theme") || "ink-copper";
+    }
+    applyTheme(current);
+    select.addEventListener("change", () => applyTheme(select.value));
+  }
+
   async function loadJSON(path) {
     const res = await fetch(path);
     if (!res.ok) throw new Error(`Failed to load ${path}`);
@@ -101,6 +135,33 @@
     list.replaceChildren(...now.map((item) => el("li", { className: "reveal", text: item })));
   }
 
+  function renderHero(profile) {
+    $("#hero-name").textContent = profile.name;
+    $("#hero-role").textContent = profile.title;
+    $("#hero-tagline").textContent = profile.tagline;
+    const tz = profile.availability.timezone ? ` · ${profile.availability.timezone}` : "";
+    $("#hero-meta").textContent = `${profile.location} · ${profile.availability.arrangements}${tz}`;
+    const cvBtn = $("#hero-cv");
+    if (cvBtn) cvBtn.href = profile.resumePdf;
+    const expLead = $("#experience-lead");
+    if (expLead && profile.experienceLead) {
+      expLead.textContent = profile.experienceLead;
+    }
+  }
+
+  function renderEngagements(engagements) {
+    const grid = $("#engage-grid");
+    if (!grid || !engagements) return;
+    grid.replaceChildren(
+      ...engagements.map((item) =>
+        el("article", { className: "engage-card reveal" }, [
+          el("h3", { text: item.title }),
+          el("p", { text: item.detail }),
+        ])
+      )
+    );
+  }
+
   function renderContact(profile) {
     const email = $("#contact-email");
     const linkedin = $("#contact-linkedin");
@@ -115,17 +176,9 @@
     if (cv) cv.href = profile.resumePdf;
     const avail = $("#availability-text");
     if (avail) {
-      avail.textContent = `${profile.availability.primary}. ${profile.availability.secondary}. ${profile.availability.arrangements}.`;
+      const tz = profile.availability.timezone ? ` ${profile.availability.timezone}.` : "";
+      avail.textContent = `${profile.availability.primary}. ${profile.availability.secondary}. ${profile.availability.arrangements}.${tz}`;
     }
-  }
-
-  function renderHero(profile) {
-    $("#hero-name").textContent = profile.name;
-    $("#hero-role").textContent = profile.title;
-    $("#hero-tagline").textContent = profile.tagline;
-    $("#hero-meta").textContent = `${profile.location} · ${profile.availability.arrangements}`;
-    const cvBtn = $("#hero-cv");
-    if (cvBtn) cvBtn.href = profile.resumePdf;
   }
 
   async function enrichRepos(fallbackRepos) {
@@ -191,25 +244,34 @@
   }
 
   async function init() {
+    initThemeSwitcher();
+
     const heroInner = $(".hero-inner");
     if (heroInner) heroInner.classList.add("is-visible");
 
     try {
-      const [profile, cases, repos] = await Promise.all([
+      const [profile, cases, repos, version] = await Promise.all([
         loadJSON("content/profile.json"),
         loadJSON("content/cases.json"),
         loadJSON("content/repos.json"),
+        loadJSON("content/version.json").catch(() => ({ version: "1.1.0" })),
       ]);
 
       renderHero(profile);
       renderImpact(profile.impact);
       renderCases(cases);
+      renderEngagements(profile.engagements);
       renderExperience(profile.experience);
       renderCapabilities(profile.capabilities);
       renderNow(profile.now);
       renderContact(profile);
       await enrichRepos(repos);
       document.title = `${profile.name} — ${profile.title}`;
+      const verEl = $("#site-version");
+      if (verEl && version.version) {
+        verEl.textContent = `v${version.version}`;
+        verEl.title = version.notes || "";
+      }
     } catch (err) {
       console.error(err);
       const fail = $("#boot-error");

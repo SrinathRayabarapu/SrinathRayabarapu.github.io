@@ -5,9 +5,29 @@
   "tagline": "I design and modernize mission-critical distributed systems at the intersection of business intent and engineering execution—across telecom, retail, and enterprise SaaS.",
   "availability": {
     "primary": "Open to full-time Staff+ / Principal / Technical Architect roles",
-    "secondary": "Also open to senior independent consultant / contract architect engagements",
-    "arrangements": "Remote India · international remote / relocation"
+    "secondary": "Available for senior independent consultant / contract architect engagements",
+    "arrangements": "Remote India · international remote / relocation",
+    "timezone": "IST (UTC+5:30) · overlap with EU / US East mornings by arrangement"
   },
+  "experienceLead": "16 years from product engineering through payments and Staff+/Architect scope.",
+  "engagements": [
+    {
+      "title": "Architecture & delivery leadership",
+      "detail": "Own reference architectures, service boundaries, and incremental roadmaps for SLA-bound platforms."
+    },
+    {
+      "title": "Platform modernization",
+      "detail": "Kafka/CQRS, Kubernetes (EKS/AKS), and observability programmes that reduce MTTR without theatre."
+    },
+    {
+      "title": "Governance that ships",
+      "detail": "ARB/RFC discipline, Tech Lead coaching, and C-level liaison across India / UK / US matrix teams."
+    },
+    {
+      "title": "Regulated & high-throughput paths",
+      "detail": "PCI-sensitive payments, multi-tenant SaaS, and 50K+ req/s class invoice workloads."
+    }
+  ],
   "contact": {
     "email": "srinath.rbp@gmail.com",
     "linkedin": "https://linkedin.com/in/srinath-rayabarapu",
