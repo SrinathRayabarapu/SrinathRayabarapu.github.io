@@ -232,6 +232,81 @@
     applyOpenToWork(profile, photoWrap);
   }
 
+  function calendarBookingHref(profile) {
+    const booking = profile.calendarBooking;
+    if (!booking?.enabled) return null;
+    const url = (booking.url || "").trim();
+    if (url && !/^REPLACE/i.test(url)) return url;
+    const email = profile.contact?.email;
+    if (!email) return null;
+    const subject = encodeURIComponent("Book a conversation — architecture / engagement");
+    const body = encodeURIComponent(
+      "Hi Srinath,\n\nI would like to book time to discuss a potential role or engagement.\n\nContext:\n- \n\nPreferred times (IST / my timezone):\n- \n\nThanks,"
+    );
+    return `mailto:${email}?subject=${subject}&body=${body}`;
+  }
+
+  function isLiveCalendarUrl(url) {
+    return Boolean(url && url.trim() && !/^REPLACE/i.test(url.trim()));
+  }
+
+  function renderCalendarBooking(profile) {
+    const booking = profile.calendarBooking;
+    const enabled = booking?.enabled === true;
+    const label = booking?.label || "Book a conversation";
+    const href = calendarBookingHref(profile);
+    const live = isLiveCalendarUrl(booking?.url);
+    const heroBook = $("#hero-book");
+    const contactBook = $("#contact-book");
+    const note = $("#booking-note");
+    const embed = $("#calendar-embed");
+    const iframe = $("#calendar-iframe");
+
+    [heroBook, contactBook].forEach((btn) => {
+      if (!btn) return;
+      if (!enabled || !href) {
+        btn.hidden = true;
+        return;
+      }
+      btn.hidden = false;
+      btn.textContent = label;
+      btn.href = href;
+      if (live) {
+        btn.target = "_blank";
+        btn.rel = "noopener noreferrer";
+        btn.removeAttribute("title");
+      } else {
+        btn.removeAttribute("target");
+        btn.removeAttribute("rel");
+        btn.title = "Calendar link not set yet — opens email to request a slot";
+      }
+    });
+
+    if (note) {
+      if (enabled && booking?.note) {
+        note.hidden = false;
+        note.textContent = live
+          ? booking.note
+          : "Prefer a live slot? Use Book a conversation—it opens email with a short booking request for now. Once my public Google Calendar schedule is linked, you can pick a time directly here.";
+      } else {
+        note.hidden = true;
+      }
+    }
+
+    if (embed && iframe) {
+      if (enabled && booking?.embed && live) {
+        const src = booking.url.includes("?")
+          ? `${booking.url}${booking.url.includes("gv=") ? "" : "&gv=true"}`
+          : `${booking.url}?gv=true`;
+        iframe.src = src;
+        embed.hidden = false;
+      } else {
+        iframe.removeAttribute("src");
+        embed.hidden = true;
+      }
+    }
+  }
+
   function applyOpenToWork(profile, photoWrap) {
     const otw = profile.openToWork;
     const enabled = otw?.enabled === true;
@@ -460,6 +535,7 @@
       renderCapabilities(profile.capabilities);
       renderNow(profile.now);
       renderContact(profile);
+      renderCalendarBooking(profile);
       await enrichRepos(repos);
       document.title = `${profile.name} — ${profile.title}`;
       const verEl = $("#site-version");

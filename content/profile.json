@@ -109,6 +109,13 @@
     "github": "https://github.com/SrinathRayabarapu",
     "showPhone": false
   },
+  "calendarBooking": {
+    "enabled": true,
+    "label": "Book a conversation",
+    "url": "",
+    "embed": true,
+    "note": "Prefer a live slot? Use Book a conversation to pick a time on my Google Calendar."
+  },
   "resumePdf": "assets/Srinath_Rayabarapu_Technical_Architect.pdf?v=20260716-v4",
   "yearsExperience": 16,
   "education": {
