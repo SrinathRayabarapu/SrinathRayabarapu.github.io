@@ -263,14 +263,14 @@
     if (email) {
       email.href = `mailto:${profile.contact.email}`;
       email.textContent = profile.contact.email;
-      email.target = "_blank";
-      email.rel = "noopener noreferrer";
+      email.removeAttribute("target");
+      email.removeAttribute("rel");
     }
     const emailBtn = $("#contact-email-btn");
     if (emailBtn) {
       emailBtn.href = `mailto:${profile.contact.email}`;
-      emailBtn.target = "_blank";
-      emailBtn.rel = "noopener noreferrer";
+      emailBtn.removeAttribute("target");
+      emailBtn.removeAttribute("rel");
     }
     if (linkedin) {
       linkedin.href = profile.contact.linkedin;
