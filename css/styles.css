@@ -157,6 +157,21 @@ a:hover {
   backdrop-filter: blur(12px);
   background: var(--header-bg);
   border-bottom: 1px solid var(--line);
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+
+/* Mobile: collapse sticky header after scroll */
+@media (max-width: 719px) {
+  .site-header.is-hidden {
+    transform: translateY(-110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Keep footer content clear of the floating Contact button */
+  main {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 .nav-inner {
@@ -242,16 +257,6 @@ a:hover {
   color: var(--copper-bright);
 }
 
-.nav-cta {
-  display: none;
-}
-
-@media (min-width: 720px) {
-  .nav-cta {
-    display: inline-flex;
-  }
-}
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -266,6 +271,17 @@ a:hover {
   border: 1px solid transparent;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+/* After .btn so display:none wins on mobile (was overridden by .btn) */
+.btn.nav-cta {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .btn.nav-cta {
+    display: inline-flex;
+  }
 }
 
 .btn-primary {
@@ -323,6 +339,47 @@ a:hover {
   margin: 0 auto;
   padding: clamp(4rem, 12vh, 7rem) var(--space) clamp(3rem, 8vh, 5rem);
   width: 100%;
+  display: grid;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3rem;
+  }
+
+  .hero-copy {
+    order: 1;
+  }
+
+  .hero-photo {
+    order: 2;
+  }
+}
+
+.hero-photo {
+  justify-self: center;
+}
+
+@media (min-width: 860px) {
+  .hero-photo {
+    justify-self: end;
+  }
+}
+
+.hero-photo img {
+  width: clamp(7.5rem, 22vw, 11.5rem);
+  height: clamp(7.5rem, 22vw, 11.5rem);
+  object-fit: cover;
+  object-position: center 18%;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--copper) 55%, transparent);
+  box-shadow:
+    0 0 0 8px color-mix(in srgb, var(--copper-dim) 70%, transparent),
+    0 18px 40px rgba(0, 0, 0, 0.28);
+  background: var(--ink-soft);
 }
 
 .hero-kicker {
@@ -370,6 +427,7 @@ a:hover {
   color: var(--text-muted);
 }
 
+.hero-inner.is-visible .hero-photo,
 .hero-inner.is-visible .hero-kicker,
 .hero-inner.is-visible h1,
 .hero-inner.is-visible .hero-role,
@@ -379,6 +437,7 @@ a:hover {
   animation: rise 0.8s ease both;
 }
 
+.hero-inner.is-visible .hero-photo { animation-delay: 0.04s; }
 .hero-inner.is-visible h1 { animation-delay: 0.08s; }
 .hero-inner.is-visible .hero-role { animation-delay: 0.16s; }
 .hero-inner.is-visible .hero-tagline { animation-delay: 0.24s; }
@@ -404,6 +463,10 @@ a:hover {
   .reveal {
     opacity: 1 !important;
     transform: none !important;
+    transition: none !important;
+  }
+  .site-header,
+  .mobile-contact {
     transition: none !important;
   }
 }
@@ -852,10 +915,23 @@ a:hover {
 
 .mobile-contact {
   position: fixed;
-  right: 1rem;
-  bottom: 1rem;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
   z-index: 40;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  /* Hidden until sticky header collapses on scroll (mobile only) */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.mobile-contact.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 @media (min-width: 720px) {
