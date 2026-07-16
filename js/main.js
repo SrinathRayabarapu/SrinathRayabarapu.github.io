@@ -147,6 +147,66 @@
     if (expLead && profile.experienceLead) {
       expLead.textContent = profile.experienceLead;
     }
+    const photoWrap = $("#hero-photo");
+    const photoImg = $("#hero-photo-img");
+    if (photoWrap && photoImg && profile.photo) {
+      photoImg.src = profile.photo;
+      photoImg.alt = `Portrait of ${profile.name}`;
+      photoImg.onerror = () => {
+        photoWrap.hidden = true;
+      };
+      photoImg.onload = () => {
+        photoWrap.hidden = false;
+      };
+    }
+  }
+
+  function initMobileChrome() {
+    const header = $(".site-header");
+    const fab = $(".mobile-contact");
+    if (!header || !fab) return;
+
+    const mq = window.matchMedia("(max-width: 719px)");
+    let lastY = window.scrollY;
+    let ticking = false;
+
+    const apply = () => {
+      ticking = false;
+      if (!mq.matches) {
+        header.classList.remove("is-hidden");
+        fab.classList.remove("is-visible");
+        return;
+      }
+
+      const y = window.scrollY;
+      const headerH = header.offsetHeight || 96;
+      const scrollingDown = y > lastY + 2;
+      const scrollingUp = y < lastY - 2;
+
+      if (y <= headerH * 0.35) {
+        header.classList.remove("is-hidden");
+        fab.classList.remove("is-visible");
+      } else if (scrollingDown) {
+        header.classList.add("is-hidden");
+        fab.classList.add("is-visible");
+      } else if (scrollingUp) {
+        header.classList.remove("is-hidden");
+        fab.classList.remove("is-visible");
+      }
+
+      lastY = y;
+    };
+
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(apply);
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    mq.addEventListener("change", apply);
+    apply();
   }
 
   function renderEngagements(engagements) {
@@ -245,6 +305,7 @@
 
   async function init() {
     initThemeSwitcher();
+    initMobileChrome();
 
     const heroInner = $(".hero-inner");
     if (heroInner) heroInner.classList.add("is-visible");
