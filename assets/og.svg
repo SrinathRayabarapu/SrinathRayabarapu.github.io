@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c1118"/>
+      <stop offset="55%" stop-color="#141b26"/>
+      <stop offset="100%" stop-color="#0c1118"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <g stroke="rgba(232,220,200,0.06)" stroke-width="1">
+    <path d="M0 90 H1200 M0 180 H1200 M0 270 H1200 M0 360 H1200 M0 450 H1200 M0 540 H1200"/>
+    <path d="M90 0 V630 M180 0 V630 M270 0 V630 M360 0 V630 M450 0 V630 M540 0 V630 M630 0 V630 M720 0 V630 M810 0 V630 M900 0 V630 M990 0 V630 M1080 0 V630"/>
+  </g>
+  <circle cx="980" cy="160" r="180" fill="rgba(212,135,74,0.12)"/>
+  <text x="80" y="250" font-family="Georgia, serif" font-size="64" font-weight="700" fill="#e8dcc8">Srinath Rayabarapu</text>
+  <text x="80" y="320" font-family="Avenir Next, sans-serif" font-size="32" fill="#d4874a">Technical Architect · Staff-level Engineer</text>
+  <text x="80" y="390" font-family="Avenir Next, sans-serif" font-size="24" fill="#9a8f7e">Java · Spring · Kafka · Kubernetes · 16 years</text>
+  <text x="80" y="520" font-family="IBM Plex Mono, monospace" font-size="20" fill="#9a8f7e">srinathrayabarapu.github.io</text>
+</svg>

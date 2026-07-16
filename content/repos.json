@@ -1,0 +1,37 @@
+[
+  {
+    "name": "kv-store-engine",
+    "description": "Persistent KV storage engine — Bitcask + Raft consensus. Java 21, standard library only. Principal SE (R&D) take-home calibre.",
+    "url": "https://github.com/SrinathRayabarapu/kv-store-engine",
+    "topics": ["java-21", "raft", "bitcask", "distributed-systems"],
+    "language": "Java"
+  },
+  {
+    "name": "ai-platform",
+    "description": "Portable AI lab stack as Infrastructure as Code: Docker Compose, Postgres/pgvector, Kafka, Redis, Prometheus, Grafana.",
+    "url": "https://github.com/SrinathRayabarapu/ai-platform",
+    "topics": ["iac", "kafka", "pgvector", "observability"],
+    "language": "Shell"
+  },
+  {
+    "name": "hexagonal-architecture-food-service",
+    "description": "Hexagonal architecture food-order service with Spring Boot and MySQL — ports, adapters, and clear domain boundaries.",
+    "url": "https://github.com/SrinathRayabarapu/hexagonal-architecture-food-service",
+    "topics": ["hexagonal", "spring-boot", "ddd"],
+    "language": "Java"
+  },
+  {
+    "name": "sidecar-design-pattern",
+    "description": "Kubernetes sidecar pattern demo: book-service + log-tailing sidecar with Docker and Minikube.",
+    "url": "https://github.com/SrinathRayabarapu/sidecar-design-pattern",
+    "topics": ["kubernetes", "sidecar", "docker"],
+    "language": "Java"
+  },
+  {
+    "name": "spring-graphql",
+    "description": "Spring Boot 3 GraphQL inventory service with JPA and MySQL.",
+    "url": "https://github.com/SrinathRayabarapu/spring-graphql",
+    "topics": ["graphql", "spring-boot-3", "jpa"],
+    "language": "Java"
+  }
+]

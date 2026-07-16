@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>High-throughput reactive invoice platform — Srinath Rayabarapu</title>
+  <meta name="description" content="Architected reactive invoice generation sustaining 2.5M+ transactions/day and ~50K req/s peaks, with Kafka-backed POS sync and material PostgreSQL latency wins." />
+  <link rel="canonical" href="https://srinathrayabarapu.github.io/cases/jio-invoice.html" />
+  <meta property="og:title" content="High-throughput reactive invoice platform — Srinath Rayabarapu" />
+  <meta property="og:description" content="Architected reactive invoice generation sustaining 2.5M+ transactions/day and ~50K req/s peaks, with Kafka-backed POS sync and material PostgreSQL latency wins." />
+  <meta property="og:url" content="https://srinathrayabarapu.github.io/cases/jio-invoice.html" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">Srinath Rayabarapu</a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../index.html#cases">Cases</a></li>
+          <li><a href="../index.html#experience">Experience</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="case-page">
+    <a class="back" href="../index.html#cases">← All case studies</a>
+    <p class="case-meta" style="margin-top:1.25rem">Jio Platforms · Retail supply chain · Event-driven · 2022 – 2023</p>
+    <h1>High-throughput reactive invoice platform</h1>
+    <p class="lede">Architected reactive invoice generation sustaining 2.5M+ transactions/day and ~50K req/s peaks, with Kafka-backed POS sync and material PostgreSQL latency wins.</p>
+
+    <h2>Problem</h2>
+    <p style="color:var(--text-muted)">Invoice generation and POS reporting needed to absorb programme-scale peaks without losing auditability or burning compute on datastore bottlenecks.</p>
+
+    <h2>Constraints</h2>
+    <ul>
+      <li>Peak loads near 50,000 requests per second</li>
+      <li>Daily volume beyond 2.5 million transactions</li>
+      <li>POS-to-reporting consistency and audit trails</li>
+      <li>GST rate-change workflows across large catalogs</li>
+    </ul>
+
+    <h2>Approach</h2>
+    <ul>
+      <li>Owned architecture for reactive invoice-generation services designed for throughput and resilience</li>
+      <li>PostgreSQL schema and query tuning where the datastore was the bottleneck</li>
+      <li>Apache Kafka event architecture synchronizing point-of-sale systems with centralized reporting</li>
+      <li>Quality gates (85%+ coverage corridors) around GST tax-rate change workflows</li>
+    </ul>
+
+    <h2>Outcomes</h2>
+    <ul>
+      <li>Sustained 2.5M+ tx/day with ~50K req/s class peaks</li>
+      <li>~45% invoice-generation latency improvement</li>
+      <li>Auditability preserved across distributed POS edges</li>
+      <li>~32% defect reduction in related GST release windows</li>
+    </ul>
+
+    <h2>Stack</h2>
+    <ul class="chips stack-row">
+    <li>Java</li>
+    <li>Spring Boot</li>
+    <li>Reactor</li>
+    <li>Kafka</li>
+    <li>PostgreSQL</li>
+    </ul>
+
+    <p style="margin-top:2.5rem">
+      <a class="btn btn-primary" href="../assets/Srinath_Rayabarapu_Technical_Architect.pdf">Download CV</a>
+      <a class="btn btn-ghost" href="../index.html#contact" style="margin-left:0.5rem">Contact</a>
+    </p>
+  </main>
+  <footer class="site-footer">
+    <p><a href="../index.html">srinathrayabarapu.github.io</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "jio-sla",
+    "title": "Multi-tenant SLA orchestration on Kubernetes",
+    "company": "Jio Platforms",
+    "domain": "Telecom · Enterprise ITSM · SaaS",
+    "period": "2023 – Present",
+    "summary": "Reference architecture and delivery for a multi-tenant SLA engine on EKS—near real-time contractual breach signalling with ARB governance that kept dependent squads aligned.",
+    "problem": "Enterprise ITSM spanning 50+ business units and 10,000+ monthly tickets needed contractual SLA compliance that was more than dashboard theatre—tenancy seams and integration contracts were where risk lived.",
+    "constraints": [
+      "~99.9% uptime expectations across shared services",
+      "Multi-tenant isolation without fragmenting delivery",
+      "Dependent squads shipping against shared platforms",
+      "C-level visibility into roadmap vs engineering trade-offs"
+    ],
+    "approach": [
+      "Blueprinted multi-tenant SaaS SLA orchestration on Kubernetes (EKS) with Spring Boot and MongoDB",
+      "Explicit integration contracts and dynamic metric customization for near real-time breach signalling",
+      "Stood up Architectural Review Board rhythm and RFC discipline for timeouts, idempotency, and schema evolution",
+      "Paired platform guardrails with DevEx: tighter CI/CD and ELK-backed distributed tracing"
+    ],
+    "outcomes": [
+      "Near real-time contractual compliance signalling for integration partners",
+      "~28% fewer production defects correlated with shared-pattern adoption",
+      "MTTR reduced from ~120 to ~75 minutes (~38%)",
+      "Team of eight engineers + two Tech Leads coached under sustained C-level liaison"
+    ],
+    "stack": ["Java", "Spring Boot", "Kubernetes EKS", "MongoDB", "ELK", "CI/CD"]
+  },
+  {
+    "id": "jio-invoice",
+    "title": "High-throughput reactive invoice platform",
+    "company": "Jio Platforms",
+    "domain": "Retail supply chain · Event-driven",
+    "period": "2022 – 2023",
+    "summary": "Architected reactive invoice generation sustaining 2.5M+ transactions/day and ~50K req/s peaks, with Kafka-backed POS sync and material PostgreSQL latency wins.",
+    "problem": "Invoice generation and POS reporting needed to absorb programme-scale peaks without losing auditability or burning compute on datastore bottlenecks.",
+    "constraints": [
+      "Peak loads near 50,000 requests per second",
+      "Daily volume beyond 2.5 million transactions",
+      "POS-to-reporting consistency and audit trails",
+      "GST rate-change workflows across large catalogs"
+    ],
+    "approach": [
+      "Owned architecture for reactive invoice-generation services designed for throughput and resilience",
+      "PostgreSQL schema and query tuning where the datastore was the bottleneck",
+      "Apache Kafka event architecture synchronizing point-of-sale systems with centralized reporting",
+      "Quality gates (85%+ coverage corridors) around GST tax-rate change workflows"
+    ],
+    "outcomes": [
+      "Sustained 2.5M+ tx/day with ~50K req/s class peaks",
+      "~45% invoice-generation latency improvement",
+      "Auditability preserved across distributed POS edges",
+      "~32% defect reduction in related GST release windows"
+    ],
+    "stack": ["Java", "Spring Boot", "Reactor", "Kafka", "PostgreSQL"]
+  },
+  {
+    "id": "tesco-payments",
+    "title": "Scan & Shop payments under PCI pressure",
+    "company": "Tesco Retail",
+    "domain": "Retail · Payments · PCI-DSS",
+    "period": "2019 – 2022",
+    "summary": "Backend ownership for Scan & Shop modernization across 500+ stores—sub-100ms payment tiers, circuit governance, and observability that cut MTTR ~45% while holding ~99.95% peak success.",
+    "problem": "In-store Scan & Shop needed payment reliability through seasonal spikes, fraud integrations, and PCI boundaries—without vague ownership slogans standing in for engineering checkpoints.",
+    "constraints": [
+      "500+ stores and 500,000+ daily transactions",
+      "Sub-100ms payment latency targets",
+      "PCI-DSS posture and fraud-partner boundaries",
+      "India, UK, and US matrix collaboration"
+    ],
+    "approach": [
+      "Micronaut / Spring Boot payment tiers for Scan & Shop modernization",
+      "Circuit breakers, rate limiters, and automated fallbacks for peak resilience",
+      "Rebuilt payments-lane observability on Splunk and Prometheus foundations",
+      "Translated NFRs into concrete checkpoints with fraud, UX, and geo stakeholders"
+    ],
+    "outcomes": [
+      "~99.95% seasonal peak payment success posture",
+      "~45% MTTR reduction for payment incidents",
+      "PCI-sensitive delivery sustained across seasonal stress",
+      "Credible cross-geo engineering liaison pattern"
+    ],
+    "stack": ["Java", "Spring Boot", "Micronaut", "Prometheus", "Splunk", "PCI-DSS"]
+  },
+  {
+    "id": "bmc-truesight",
+    "title": "TrueSight reliability and Java modernization",
+    "company": "BMC Software",
+    "domain": "Enterprise monitoring · Product engineering",
+    "period": "2013 – 2018",
+    "summary": "Contributed to core TrueSight monitoring capabilities with systematic automation and Java 8 modernization that sped remediation on priority incident classes.",
+    "problem": "Product monitoring capabilities needed broader automated coverage and faster turnaround on critical regressions during a multi-year Java modernization arc.",
+    "constraints": [
+      "Enterprise product quality expectations",
+      "Large regression surface across monitoring features",
+      "Modernization without destabilizing shipped capabilities"
+    ],
+    "approach": [
+      "Strengthened reliability through systematic Robot automation",
+      "Expanded coverage breadth across 200+ scenarios (80%+ corridor)",
+      "Java 8 modernization of core product paths"
+    ],
+    "outcomes": [
+      "80%+ automation coverage across 200+ scenarios",
+      "~38% faster remediation on priority incident classes",
+      "Foundation for later Staff+ / Architect scope in regulated and SLA-bound systems"
+    ],
+    "stack": ["Java", "Robot Framework", "Enterprise monitoring"]
+  }
+]

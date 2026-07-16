@@ -1,0 +1,143 @@
+{
+  "name": "Srinath Rayabarapu",
+  "title": "Technical Architect · Staff-level Engineer",
+  "location": "Bangalore, India",
+  "tagline": "I design and modernize mission-critical distributed systems at the intersection of business intent and engineering execution—across telecom, retail, and enterprise SaaS.",
+  "availability": {
+    "primary": "Open to full-time Staff+ / Principal / Technical Architect roles",
+    "secondary": "Also open to senior independent consultant / contract architect engagements",
+    "arrangements": "Bangalore · remote India · international remote / relocation"
+  },
+  "contact": {
+    "email": "srinath.rbp@gmail.com",
+    "linkedin": "https://linkedin.com/in/srinath-rayabarapu",
+    "github": "https://github.com/SrinathRayabarapu",
+    "showPhone": false
+  },
+  "resumePdf": "assets/Srinath_Rayabarapu_Technical_Architect.pdf",
+  "yearsExperience": 16,
+  "education": {
+    "degree": "Master of Computer Applications (MCA)",
+    "institution": "JNTU Hyderabad, India"
+  },
+  "now": [
+    "Leading backend architecture for enterprise ITSM / multi-tenant SLA platforms on Kubernetes",
+    "Deepening public systems craft: distributed KV engines, AI lab infrastructure, hexagonal and sidecar patterns",
+    "Open to Staff+ / Principal / Architect full-time roles and selective senior contract work"
+  ],
+  "impact": [
+    { "value": "16", "label": "Years building distributed systems" },
+    { "value": "50K+", "label": "Req/s class peaks (invoice paths)" },
+    { "value": "2.5M+", "label": "Transactions / day sustained" },
+    { "value": "~38%", "label": "MTTR reduction via tracing" },
+    { "value": "99.95%", "label": "Peak payment success (PCI lane)" },
+    { "value": "8+", "label": "Engineers led · ARB governance" }
+  ],
+  "capabilities": [
+    {
+      "group": "Core engineering",
+      "items": ["Java 8–21", "Spring Boot", "Reactor", "Microservices", "CQRS", "DDD", "Event-driven design"]
+    },
+    {
+      "group": "Infrastructure & cloud",
+      "items": ["Kubernetes (EKS/AKS)", "Docker", "AWS", "Azure", "CI/CD (Jenkins, Azure DevOps)", "Safe rollout"]
+    },
+    {
+      "group": "Data & messaging",
+      "items": ["Apache Kafka", "PostgreSQL", "MongoDB", "Oracle", "Redis / caching"]
+    },
+    {
+      "group": "Observability",
+      "items": ["Prometheus", "Grafana", "ELK", "Splunk", "Distributed tracing"]
+    },
+    {
+      "group": "Leadership & governance",
+      "items": ["Architectural Review Board", "RFC-driven design", "Tech Lead coaching", "Cross-geo programmes", "C-level liaison"]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Jio Platforms Limited",
+      "location": "Bangalore, India",
+      "roles": [
+        {
+          "title": "Technical Architect (ITSM Solution)",
+          "period": "Aug 2023 – Present",
+          "highlights": [
+            "Lead backend architecture for enterprise ITSM supporting 50+ business units, 10,000+ tickets/month, ~99.9% uptime expectations",
+            "Architected multi-tenant SaaS SLA engine on EKS (Spring Boot, MongoDB) with near real-time breach signalling",
+            "Stood up ARB and RFC discipline; ~28% fewer production defects correlated with shared-pattern adoption",
+            "Drove ELK-backed tracing and DevEx; MTTR 120 → 75 minutes (~38%)",
+            "Direct a team of eight engineers; coach two Tech Leads; primary technical liaison with C-level stakeholders"
+          ]
+        },
+        {
+          "title": "Staff Engineer (Retail Supply Chain)",
+          "period": "Aug 2022 – Aug 2023",
+          "highlights": [
+            "Owned high-throughput reactive invoice architecture: 2.5M+ tx/day, ~50K req/s peaks",
+            "PostgreSQL tuning cut invoice latency ~45%",
+            "Kafka event architecture syncing POS with centralized reporting and auditability",
+            "GST rate-change workflows with 85%+ coverage corridors; ~32% defect reduction in related releases"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Tesco Retail",
+      "location": "Bangalore, India",
+      "roles": [
+        {
+          "title": "Senior SDE-3 (Payments & POS)",
+          "period": "Jun 2019 – Aug 2022",
+          "highlights": [
+            "Backend delivery for Scan & Shop modernization across 500+ stores; 500K+ daily payments, sub-100ms targets",
+            "Circuit breakers, rate limiters, fallbacks; ~99.95% seasonal payment success with PCI-DSS posture",
+            "Rebuilt payments observability (Splunk, Prometheus); ~45% MTTR improvement",
+            "Aligned fraud, UX, and India/UK/US matrix stakeholders on concrete NFR checkpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Causeway Technologies",
+      "location": "Bangalore, India",
+      "roles": [
+        {
+          "title": "Specialist Software Engineer",
+          "period": "Aug 2018 – Jun 2019",
+          "highlights": [
+            "Secure REST services on Tradex B2B e-invoicing; ~26% fewer customer-visible defects"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "BMC Software",
+      "location": "Bangalore, India",
+      "roles": [
+        {
+          "title": "Staff Product Developer",
+          "period": "Oct 2013 – Aug 2018",
+          "highlights": [
+            "TrueSight monitoring capabilities; Robot automation 80%+ coverage across 200+ scenarios",
+            "Java 8 modernization; ~38% faster remediation on priority incident classes"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Early career",
+      "location": "Bangalore, India",
+      "roles": [
+        {
+          "title": "Software Engineer — Subex Limited · Valtech India",
+          "period": "2010 – 2013",
+          "highlights": [
+            "Foundation years in enterprise Java delivery across telecom and consulting engagements"
+          ]
+        }
+      ]
+    }
+  ]
+}
